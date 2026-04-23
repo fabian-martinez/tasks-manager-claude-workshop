@@ -101,6 +101,8 @@ app:
   name: Task Manager API
   version: 1.0.0
   description: Demo application for Claude Code Workshop
+  cors:
+    allowed-origins: http://localhost:3000
 
   # JWT Configuration (for Story 4 - Authentication)
   jwt:
