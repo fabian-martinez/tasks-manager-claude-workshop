@@ -88,13 +88,13 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info,metrics
+        include: health
   endpoint:
     health:
-      show-details: always
+      show-details: never
   info:
     env:
-      enabled: true
+      enabled: false
 
 # Application Configuration
 app:
@@ -104,7 +104,7 @@ app:
 
   # JWT Configuration (for Story 4 - Authentication)
   jwt:
-    secret: mySecretKey123456789012345678901234567890
+    secret: ${JWT_SECRET}
     expiration: 86400000 # 24 hours in milliseconds
 
   # Notification Configuration (for Story 2)
