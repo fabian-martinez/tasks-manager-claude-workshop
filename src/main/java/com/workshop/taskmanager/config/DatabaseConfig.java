@@ -1,5 +1,7 @@
 package com.workshop.taskmanager.config;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
@@ -22,6 +24,8 @@ import javax.sql.DataSource;
 @Configuration
 public class DatabaseConfig {
 
+    private static final Logger log = LoggerFactory.getLogger(DatabaseConfig.class);
+
     /**
      * Development database configuration
      * Uses H2 in-memory database with console enabled
@@ -34,9 +38,9 @@ public class DatabaseConfig {
                 .setName("taskmanager-dev")
                 .build();
 
-        System.out.println("📊 Development database configured: H2 in-memory");
-        System.out.println("🔗 JDBC URL: jdbc:h2:mem:taskmanager-dev");
-        System.out.println("👤 Username: sa, Password: password");
+        log.info("📊 Development database configured: H2 in-memory");
+        log.info("🔗 JDBC URL: jdbc:h2:mem:taskmanager-dev");
+        log.info("👤 Username: sa, Password: password");
 
         return database;
     }
@@ -53,7 +57,7 @@ public class DatabaseConfig {
                 .setName("taskmanager-test")
                 .build();
 
-        System.out.println("🧪 Test database configured: H2 in-memory");
+        log.info("🧪 Test database configured: H2 in-memory");
 
         return database;
     }
@@ -70,8 +74,8 @@ public class DatabaseConfig {
         // - External database (PostgreSQL, MySQL, etc.)
         // - Proper connection parameters from environment variables
 
-        System.out.println("🏭 Production profile detected - using default DataSource configuration");
-        System.out.println("⚠️  Note: In real production, configure external database connection here");
+        log.info("🏭 Production profile detected - using default DataSource configuration");
+        log.info("⚠️  Note: In real production, configure external database connection here");
 
         // For workshop purposes, still using H2
         return new EmbeddedDatabaseBuilder()

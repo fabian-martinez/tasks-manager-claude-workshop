@@ -1,5 +1,7 @@
 package com.workshop.taskmanager;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
@@ -34,24 +36,26 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 @EnableTransactionManagement
 public class TaskManagerApplication {
 
+    private static final Logger log = LoggerFactory.getLogger(TaskManagerApplication.class);
+
     public static void main(String[] args) {
-        System.out.println("🚀 Starting Task Manager API...");
-        System.out.println("📋 Claude Code Workshop Demo Application");
-        System.out.println("🌐 Server will be available at: http://localhost:8080");
-        System.out.println("🗄️ H2 Database Console: http://localhost:8080/h2-console");
-        System.out.println("📊 Health Check: http://localhost:8080/actuator/health");
-        System.out.println("───────────────────────────────────────────────────");
+        log.info("🚀 Starting Task Manager API...");
+        log.info("📋 Claude Code Workshop Demo Application");
+        log.info("🌐 Server will be available at: http://localhost:8080");
+        log.info("🗄️ H2 Database Console: http://localhost:8080/h2-console");
+        log.info("📊 Health Check: http://localhost:8080/actuator/health");
+        log.info("───────────────────────────────────────────────────");
 
         SpringApplication.run(TaskManagerApplication.class, args);
 
-        System.out.println("✅ Task Manager API started successfully!");
-        System.out.println("📚 API Endpoints:");
-        System.out.println("   GET    /api/users           - List all users");
-        System.out.println("   POST   /api/users           - Create user");
-        System.out.println("   GET    /api/tasks           - List all tasks");
-        System.out.println("   POST   /api/tasks           - Create task");
-        System.out.println("   GET    /api/projects        - List all projects");
-        System.out.println("   POST   /api/projects        - Create project");
-        System.out.println("───────────────────────────────────────────────────");
+        log.info("✅ Task Manager API started successfully!");
+        log.info("📚 API Endpoints:");
+        log.info("   GET    /api/users           - List all users");
+        log.info("   POST   /api/users           - Create user");
+        log.info("   GET    /api/tasks           - List all tasks");
+        log.info("   POST   /api/tasks           - Create task");
+        log.info("   GET    /api/projects        - List all projects");
+        log.info("   POST   /api/projects        - Create project");
+        log.info("───────────────────────────────────────────────────");
     }
 }
